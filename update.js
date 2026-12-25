@@ -1,0 +1,3 @@
+const AURORA_VERSION="1.0.0";
+async function checkUpdate(){try{const r=await fetch("./version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(d.version&&d.version!==AURORA_VERSION){let box=document.getElementById("aurora-update");if(!box){box=document.createElement("div");box.id="aurora-update";box.style="position:fixed;bottom:20px;left:12px;right:12px;padding:14px;background:#252936;color:white;border-radius:14px;z-index:9999;text-align:center";document.body.appendChild(box);}box.textContent="发现 AURORA 新版本 "+d.version+"。";const b=document.createElement("button");b.textContent="现在更新";b.onclick=()=>location.reload();box.appendChild(b);}}catch(e){console.log("更新检查失败",e);}}
+checkUpdate();setInterval(checkUpdate,300000);
