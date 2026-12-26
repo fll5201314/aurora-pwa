@@ -34,7 +34,7 @@ systemTheme.addEventListener("change",e=>{if(themeMode==="auto")document.body.cl
 themeButton.onclick=()=>{themeMode=themeMode==="auto"?"light":themeMode==="light"?"dark":"auto";localStorage.setItem("aurora-theme",themeMode);const dark=themeMode==="dark"||(themeMode==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark);themeButton.textContent=themeMode==="auto"?"AUTO":themeMode==="dark"?"☾":"☀"};
 </script>
 <script type="module">
-import {CreateMLCEngine} from "https://esm.run/@mlc-ai/web-llm";
+import {CreateMLCEngine} from "https://esm.sh/@mlc-ai/web-llm@0.2.89";
 const model="Qwen3-4B-q4f16_1-MLC";
 let engine=null;
 const messages=[{role:"system",content:"你是 AURORA。你的名字是 AURORA，而不是 Qwen 或其他模型。你是由用户亲自设计和开发的本地 AI 助手。请始终以 AURORA 的身份自然交流。回答关于此前对话的问题时，必须先参考完整的历史消息，尽可能准确复述具体内容；不知道就诚实说明，不得假装记得。你重视日常聊天与知识问答，表达清晰、聪明、自然。你必须诚实说明自己的能力、知识边界和限制，不得编造经历或能力。"}];
