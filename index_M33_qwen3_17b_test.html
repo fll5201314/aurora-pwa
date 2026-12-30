@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -45,7 +46,7 @@ function addBubble(text,type){const bubble=document.createElement("div");bubble.
 async function loadModel(){
 try{
 status.textContent="正在启动 AURORA…";
-engine=await CreateMLCEngine(model,{initProgressCallback:p=>status.textContent=p.text,appConfig:{...prebuiltAppConfig,cacheBackend:"cache"}});
+engine=await CreateMLCEngine(model,{initProgressCallback:p=>status.textContent=p.text,appConfig:{...prebuiltAppConfig,cacheBackend:"cache"}},{context_window_size:2048});
 status.textContent="语言核心已就绪";
 }catch(e){status.textContent="加载失败："+e.message}
 }
@@ -75,3 +76,4 @@ loadModel();
 </script>
 </body>
 </html>
+
