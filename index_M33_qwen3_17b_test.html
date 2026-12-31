@@ -53,7 +53,7 @@ isGenerating=true;
 messages.push({role:"user",content:message});saveSession();
 const baseSystem=messages[0].content;const level=Number(strength.value)-1;const strategy=enabled.checked?thinkStrategies[level]:"关闭额外推理，直接理解问题并清晰作答。";
 try{
-const result=await engine.chat.completions.create({messages:[{role:"system",content:messages[0].content+"\n\n本轮思考与回答策略："+strategy},...messages.slice(1)],max_tokens:enabled.checked?[256,512,1024,1536][Number(strength.value)-1]:512,extra_body:{enable_thinking:document.getElementById("thinkingEnabled").checked}});
+const result=await engine.chat.completions.create({messages,max_tokens:256,extra_body:{enable_thinking:true}});
 const reply=result.choices[0].message.content;
 messages.push({role:"assistant",content:reply});saveSession();
 const m=reply.match(/<think>([\s\S]*?)<\/think>/i);if(m){const d=document.createElement("details");d.className="think-box";d.open=true;const t=document.createElement("summary");t.textContent="✧ 思考过程";const c=document.createElement("div");c.className="think-content";c.textContent=m[1].trim();d.append(t,c);pending.replaceWith(d);const a=reply.replace(/<think>[\s\S]*?<\/think>/i,"").trim();if(a)addBubble(a,"assistant")}else pending.textContent=reply;
