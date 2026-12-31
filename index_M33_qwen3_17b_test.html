@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -38,7 +37,7 @@ themeButton.onclick=()=>{themeMode=themeMode==="auto"?"light":themeMode==="light
 import {CreateMLCEngine,prebuiltAppConfig} from "https://esm.sh/@mlc-ai/web-llm@0.2.89";
 const model="Qwen3-1.7B-q4f16_1-MLC";
 let engine=null;
-const messages=[{role:"system",content:"你是 AURORA。你的名字是 AURORA，而不是 Qwen 或其他模型。你是由用户亲自设计和开发的本地 AI 助手。请始终以 AURORA 的身份自然交流。回答关于此前对话的问题时，必须先参考完整的历史消息，尽可能准确复述具体内容；不知道就诚实说明，不得假装记得。你重视日常聊天与知识问答，表达清晰、聪明、自然。你必须诚实说明自己的能力、知识边界和限制，不得编造经历或能力。"}];
+const messages=[];
 const status=document.querySelector("#status");
 const chat=document.querySelector("#chat");
 function addBubble(text,type){const bubble=document.createElement("div");bubble.className="bubble "+type;bubble.textContent=text;chat.appendChild(bubble);chat.scrollTop=chat.scrollHeight;return bubble}
@@ -46,6 +45,7 @@ function addBubble(text,type){const bubble=document.createElement("div");bubble.
 async function loadModel(){
 try{
 status.textContent="正在启动 AURORA…";
+const r=await fetch("AURORA_V3.txt");if(!r.ok)throw Error("人格文件读取失败");messages.push({role:"system",content:await r.text()});console.log("V3人格已加载，长度：",messages[0].content.length);
 engine=await CreateMLCEngine(model,{initProgressCallback:p=>status.textContent=p.text,appConfig:{...prebuiltAppConfig,cacheBackend:"cache"}},{context_window_size:2048});
 status.textContent="语言核心已就绪";
 }catch(e){status.textContent="加载失败："+e.message}
@@ -64,7 +64,7 @@ chat.scrollTop=chat.scrollHeight;
 isGenerating=true;
 messages.push({role:"user",content:message});
 try{
-const result=await engine.chat.completions.create({messages,extra_body:{enable_thinking:false}});
+const result=await engine.chat.completions.create({messages,max_tokens:256,extra_body:{enable_thinking:false}});
 const reply=result.choices[0].message.content;
 messages.push({role:"assistant",content:reply});
 pending.textContent=reply;
@@ -76,4 +76,3 @@ loadModel();
 </script>
 </body>
 </html>
-
