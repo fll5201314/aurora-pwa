@@ -2,27 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AURORA</title>
 </head>
 <body>
-<header><h1>✧ AURORA</h1><button id="theme">☾</button></header>
-<p>YOUR PERSONAL AI</p>
-<div id="status">等待初始化</div>
-<div id="chat"><div class="bubble assistant">你好，我是 AURORA。</div></div>
-
-<input id="message" placeholder="发送消息...">
-<button id="send">发送</button>
+<div id="app"><aside id="sidebar"><button id="newChat">＋ 新建会话</button><input id="search" placeholder="搜索会话..."><p>最近会话</p><div id="sessionList"></div><div id="settingsArea"><p>设置</p><button id="theme">AUTO</button></div></aside><main id="main"><header><button id="menu">☰</button></header><div id="status">等待初始化</div><div id="chat"></div><div id="thinkPanel" hidden><p>✧ 思考强度：<span id="strengthValue">标准</span></p><input id="thinkStrength" type="range" min="1" max="4" step="1" value="2"><div class="strengthLabels"><span>简单</span><span>标准</span><span>深入</span><span>极限</span></div><label><input id="thinkingEnabled" type="checkbox" checked> 开启思考</label></div><div id="composer"><button id="think">思考</button><input id="message" placeholder="发送消息..."><button id="send">↑</button></div></main></div>
 <style>
-body{margin:0;min-height:100dvh;box-sizing:border-box;background:#f5f6f8;color:#30343b;font-family:-apple-system,sans-serif;padding:24px;transition:.25s}body.dark{background:#15171b;color:#f0f1f3}body.dark #chat{background:#22252b;color:#f0f1f3}body.dark input{background:#22252b;color:#f0f1f3;border-color:#444}body.dark button{background:#e7e9ed;color:#20232a}header{display:flex;align-items:center;justify-content:space-between}header h1{font-weight:500}
-h1{font-weight:500}
-#status{color:#777;margin:20px 0}
-#chat{min-height:260px;height:55vh;overflow-y:auto;background:white;border-radius:16px;padding:16px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere;margin-bottom:16px}body.dark #chat{background:#22252b}
-.bubble{width:fit-content;max-width:85%;padding:11px 14px;margin:10px 0;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.bubble.assistant{background:#f0f1f3;color:#30343b;margin-right:auto}.bubble.user{background:#30343b;color:white;margin-left:auto}.bubble.error{background:#fff0f0;color:#a33;margin-right:auto}body.dark .bubble.assistant{background:#30343b;color:#f0f1f3}body.dark .bubble.user{background:#e7e9ed;color:#20232a}body.dark .bubble.error{background:#482b30;color:#ffc4c4}
-
-input{width:calc(100% - 86px);box-sizing:border-box;padding:14px;border:1px solid #ddd;border-radius:14px;font-size:16px;background:white;color:#30343b}
-button{padding:14px 18px;border:0;border-radius:14px;background:#30343b;color:white;font-size:15px;cursor:pointer}
-.think-box{background:#e7e9ed;color:#30343b;border-radius:12px;padding:10px 14px;margin:8px 0}.think-box summary{cursor:pointer;font-weight:600}.think-content{padding-top:10px;white-space:pre-wrap}body.dark .think-box{background:#262a32;color:#f0f1f3}</style>
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);height:100dvh;overflow:hidden;background:#faf9fc;color:#33313b;font-family:-apple-system,BlinkMacSystemFont,sans-serif}body.dark{background:#17171d;color:#eeeaf4}#app{display:flex;width:100%;height:100%;position:relative}#sidebar{position:fixed;z-index:5;inset:0 auto 0 0;width:min(290px,82vw);padding:22px 16px;background:#fff;box-shadow:4px 0 30px #0001;transform:translateX(-110%);transition:transform .25s;overflow-y:auto}body.dark #sidebar{background:#24232c}#sidebar.open{transform:translateX(0)}#sidebar p{color:#999;font-size:13px}#newChat,#search{width:100%;margin:10px 0}#sessionList{display:flex;flex-direction:column;gap:6px}#main{width:100%;height:100%;min-width:0;display:flex;flex-direction:column;padding:8px 18px 12px}header{height:48px;flex-shrink:0}#menu{padding:8px 12px;background:transparent;color:inherit;font-size:22px}#status{flex-shrink:0;color:#999;font-size:12px;margin:4px 0}#chat{flex:1;min-height:0;overflow-y:auto;padding:18px 2px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}#welcome{margin:auto;text-align:center;color:#777;font-size:17px}#welcome small{display:block;margin-top:10px;color:#aaa;font-size:13px}.bubble{max-width:88%;width:fit-content;padding:11px 15px;margin:10px 0;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.assistant{background:#f0edf5;color:#383440}.bubble.user{background:#514866;color:white;margin-left:auto}.bubble.error{background:#fff0f0;color:#a33}.think-box{padding:10px 14px;background:#eeeaf4;border-radius:12px}.think-content{padding-top:8px;white-space:pre-wrap}#composer{display:flex;align-items:center;gap:9px;padding:8px 0 max(4px,env(safe-area-inset-bottom))}#composer input{flex:1;min-width:0;width:0;padding:13px;border:1px solid #e3dfea;border-radius:18px;background:#fff;color:#333;font-size:16px}button{border:0;border-radius:14px;padding:12px 15px;background:#eeeaf5;color:#514866;font-size:15px}#send{background:#514866;color:white;font-size:20px}#think{white-space:nowrap}#settingsArea{margin-top:24px}body.dark #chat{color:#eeeaf4}body.dark .bubble.assistant,body.dark .think-box{background:#302d39;color:#eeeaf4}body.dark #composer input{background:#25232c;color:#eeeaf4;border-color:#484451}body.dark button{background:#383442;color:#eeeaf4}body.dark #send{background:#81739c}@media(min-width:700px){#main{max-width:900px;margin:auto}}
+#thinkPanel{flex-shrink:0;margin:8px 0;padding:14px 16px;border:1px solid #e8e2ef;border-radius:16px;background:#fff}#thinkPanel p{margin:0 0 12px;font-weight:600}#thinkStrength{width:100%;accent-color:#786694;padding:0}#thinkPanel .strengthLabels{display:flex;justify-content:space-between;color:#999;font-size:12px;margin:4px 0 14px}#thinkPanel label{display:flex;align-items:center;gap:8px;font-size:14px}#thinkPanel label input{width:18px;height:18px;accent-color:#786694}body.dark #thinkPanel{background:#25232c;border-color:#484451}</style>
 <script>
 const themeButton=document.querySelector("#theme");
 const saved=localStorage.getItem("aurora-theme");
@@ -42,6 +29,8 @@ const status=document.querySelector("#status");
 const chat=document.querySelector("#chat");
 function addBubble(text,type){const bubble=document.createElement("div");bubble.className="bubble "+type;bubble.textContent=text;chat.appendChild(bubble);chat.scrollTop=chat.scrollHeight;return bubble}
 
+let isGenerating=false;
+const sessionKey="aurora-sessions-v1";let sessions=JSON.parse(localStorage.getItem(sessionKey)||"[]");let activeSessionId=null;function saveSessions(){localStorage.setItem(sessionKey,JSON.stringify(sessions));renderSessions()}function saveSession(){let q=sessions.find(x=>x.id===activeSessionId);if(!q)return;q.messages=messages.slice(1);q.title=q.messages.find(x=>x.role==="user")?.content.slice(0,24)||"新会话";q.updated=Date.now();saveSessions()}function renderSessions(filter=""){const list=document.querySelector("#sessionList");list.innerHTML="";sessions.filter(x=>x.title.toLowerCase().includes(filter.toLowerCase())).sort((a,b)=>b.updated-a.updated).forEach(q=>{const b=document.createElement("button");b.textContent=q.title;b.style.width="100%";b.style.textAlign="left";b.style.margin="3px 0";b.style.background=q.id===activeSessionId?"#e8e3f2":"transparent";b.style.color="inherit";b.onclick=()=>openSession(q.id);list.appendChild(b)})}function showMessage(role,content){if(role==="user"){addBubble(content,"user");return}const m=content.match(/<think>([\s\S]*?)<\/think>/i);if(m){const d=document.createElement("details");d.className="think-box";d.open=true;const t=document.createElement("summary");t.textContent="✧ 思考过程";const c=document.createElement("div");c.className="think-content";c.textContent=m[1].trim();d.append(t,c);chat.appendChild(d);const a=content.replace(/<think>[\s\S]*?<\/think>/i,"").trim();if(a)addBubble(a,"assistant")}else addBubble(content,"assistant")}function openSession(id){if(isGenerating)return;const q=sessions.find(x=>x.id===id);if(!q)return;activeSessionId=id;messages.splice(1,messages.length-1,...q.messages);chat.innerHTML="";if(!q.messages.length)chat.innerHTML="<div id=\"welcome\">欢迎，想聊点什么？<small>随时开始一段新的对话</small></div>";else q.messages.forEach(m=>showMessage(m.role,m.content));renderSessions();document.querySelector("#sidebar").classList.remove("open");}function newSession(){if(isGenerating)return;const q={id:String(Date.now()),title:"新会话",messages:[],updated:Date.now()};sessions.push(q);activeSessionId=q.id;messages.splice(1);chat.innerHTML="<div id=\"welcome\">欢迎，想聊点什么？<small>随时开始一段新的对话</small></div>";saveSessions();document.querySelector("#sidebar").classList.remove("open");}document.querySelector("#newChat").onclick=newSession;document.querySelector("#search").oninput=e=>renderSessions(e.target.value);document.querySelector("#menu").onclick=()=>document.querySelector("#sidebar").classList.toggle("open");if(sessions.length)openSession(sessions.sort((a,b)=>b.updated-a.updated)[0].id);else newSession();
 async function loadModel(){
 try{
 status.textContent="正在启动 AURORA…";
@@ -50,23 +39,23 @@ engine=await CreateMLCEngine(model,{initProgressCallback:p=>status.textContent=p
 status.textContent="语言核心已就绪";
 }catch(e){status.textContent="加载失败："+e.message}
 }
-let isGenerating=false;
-document.querySelector("#send").onclick=async()=>{
+const thinkPanel=document.querySelector("#thinkPanel");const thinkButton=document.querySelector("#think"),strength=document.querySelector("#thinkStrength"),enabled=document.querySelector("#thinkingEnabled"),strengthNames=["简单","标准","深入","极限"];function updateThinkUI(){document.querySelector("#strengthValue").textContent=enabled.checked?strengthNames[Number(strength.value)-1]:"已关闭";thinkButton.textContent=enabled.checked?"思考 · "+strengthNames[Number(strength.value)-1]:"思考 · 关闭";strength.disabled=!enabled.checked}strength.oninput=updateThinkUI;enabled.onchange=updateThinkUI;thinkButton.onclick=()=>{thinkPanel.hidden=!thinkPanel.hidden};updateThinkUI();const thinkStrategies=["快速理解问题，抓住关键事实，直接作答。","正常分析问题，结合上下文，检查基本逻辑与事实。","深入分析问题，从多个角度检查前提、逻辑、事实与可能遗漏，再形成严谨答案。","尽可能全面地分析问题，审视隐含前提、不同解释、反例和不确定性，反复检查推理与结论，优先保证准确、严谨和完整。"] ;document.querySelector("#send").onclick=async()=>{
 const input=document.querySelector("#message");
 const message=input.value.trim();
 if(!message)return;
 if(isGenerating)return;
 if(!engine){status.textContent="语言核心正在启动，请稍候";return}
 input.value="";
-addBubble(message,"user");
+document.querySelector("#welcome")?.remove();addBubble(message,"user");
 const pending=addBubble("正在思考...","assistant");
 chat.scrollTop=chat.scrollHeight;
 isGenerating=true;
-messages.push({role:"user",content:message});
+messages.push({role:"user",content:message});saveSession();
+const baseSystem=messages[0].content;const level=Number(strength.value)-1;const strategy=enabled.checked?thinkStrategies[level]:"关闭额外推理，直接理解问题并清晰作答。";
 try{
-const result=await engine.chat.completions.create({messages,max_tokens:256,extra_body:{enable_thinking:true}});
+const result=await engine.chat.completions.create({messages:[{role:"system",content:messages[0].content+"\n\n本轮思考与回答策略："+strategy},...messages.slice(1)],max_tokens:enabled.checked?[256,512,1024,1536][Number(strength.value)-1]:512,extra_body:{enable_thinking:document.getElementById("thinkingEnabled").checked}});
 const reply=result.choices[0].message.content;
-messages.push({role:"assistant",content:reply});
+messages.push({role:"assistant",content:reply});saveSession();
 const m=reply.match(/<think>([\s\S]*?)<\/think>/i);if(m){const d=document.createElement("details");d.className="think-box";d.open=true;const t=document.createElement("summary");t.textContent="✧ 思考过程";const c=document.createElement("div");c.className="think-content";c.textContent=m[1].trim();d.append(t,c);pending.replaceWith(d);const a=reply.replace(/<think>[\s\S]*?<\/think>/i,"").trim();if(a)addBubble(a,"assistant")}else pending.textContent=reply;
 chat.scrollTop=chat.scrollHeight;
 }catch(e){if(messages[messages.length-1]?.role==="user"&&messages[messages.length-1]?.content===message)messages.pop();pending.remove();addBubble("生成失败："+e.message,"error")}
