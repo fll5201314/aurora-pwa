@@ -22,7 +22,7 @@ h1{font-weight:500}
 
 input{width:calc(100% - 86px);box-sizing:border-box;padding:14px;border:1px solid #ddd;border-radius:14px;font-size:16px;background:white;color:#30343b}
 button{padding:14px 18px;border:0;border-radius:14px;background:#30343b;color:white;font-size:15px;cursor:pointer}
-</style>
+.think-box{background:#e7e9ed;color:#30343b;border-radius:12px;padding:10px 14px;margin:8px 0}.think-box summary{cursor:pointer;font-weight:600}.think-content{padding-top:10px;white-space:pre-wrap}body.dark .think-box{background:#262a32;color:#f0f1f3}</style>
 <script>
 const themeButton=document.querySelector("#theme");
 const saved=localStorage.getItem("aurora-theme");
@@ -64,10 +64,10 @@ chat.scrollTop=chat.scrollHeight;
 isGenerating=true;
 messages.push({role:"user",content:message});
 try{
-const result=await engine.chat.completions.create({messages,max_tokens:256,extra_body:{enable_thinking:false}});
+const result=await engine.chat.completions.create({messages,max_tokens:256,extra_body:{enable_thinking:true}});
 const reply=result.choices[0].message.content;
 messages.push({role:"assistant",content:reply});
-pending.textContent=reply;
+const m=reply.match(/<think>([\s\S]*?)<\/think>/i);if(m){const d=document.createElement("details");d.className="think-box";d.open=true;const t=document.createElement("summary");t.textContent="✧ 思考过程";const c=document.createElement("div");c.className="think-content";c.textContent=m[1].trim();d.append(t,c);pending.replaceWith(d);const a=reply.replace(/<think>[\s\S]*?<\/think>/i,"").trim();if(a)addBubble(a,"assistant")}else pending.textContent=reply;
 chat.scrollTop=chat.scrollHeight;
 }catch(e){if(messages[messages.length-1]?.role==="user"&&messages[messages.length-1]?.content===message)messages.pop();pending.remove();addBubble("生成失败："+e.message,"error")}
 finally{isGenerating=false}
