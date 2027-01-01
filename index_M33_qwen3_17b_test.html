@@ -28,7 +28,7 @@ const sessionKey="aurora-sessions-v1";let sessions=[];try{const saved=JSON.parse
 async function loadModel(){
 try{
 status.textContent="正在启动 AURORA…";
-const r=await fetch("AURORA_V3.txt");if(!r.ok)throw Error("人格文件读取失败");messages.unshift({role:"system",content:await r.text()});console.log("V3人格已加载，长度：",messages[0].content.length);
+messages.unshift({role:"system",content:"你是 AURORA。你灵动、聪明、活泼，有幽默感，重视逻辑、事实和准确性。"});
 engine=await CreateMLCEngine(model,{initProgressCallback:p=>status.textContent=p.text,appConfig:{...prebuiltAppConfig,cacheBackend:"cache"}});
 status.textContent="语言核心已就绪";
 }catch(e){status.textContent="加载失败："+e.message}
