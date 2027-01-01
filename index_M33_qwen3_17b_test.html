@@ -29,7 +29,7 @@ async function loadModel(){
 try{
 status.textContent="正在启动 AURORA…";
 const r=await fetch("AURORA_V3.txt");if(!r.ok)throw Error("人格文件读取失败");messages.unshift({role:"system",content:await r.text()});console.log("V3人格已加载，长度：",messages[0].content.length);
-engine=await CreateMLCEngine(model,{initProgressCallback:p=>status.textContent=p.text,appConfig:{...prebuiltAppConfig,cacheBackend:"cache"}},{context_window_size:2048});
+engine=await CreateMLCEngine(model,{initProgressCallback:p=>status.textContent=p.text,appConfig:{...prebuiltAppConfig,cacheBackend:"cache"}});
 status.textContent="语言核心已就绪";
 }catch(e){status.textContent="加载失败："+e.message}
 }
