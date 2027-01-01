@@ -47,7 +47,7 @@ isGenerating=true;
 messages.push({role:"user",content:message});
 const baseSystem=messages[0].content;const style=document.querySelector("#replyStyle").value;const styleGuide={short:"回复风格：简洁。优先直接回答，保留必要信息，避免冗长。",balanced:"回复风格：均衡。解释充分但不过度展开，兼顾清晰与细节。",detailed:"回复风格：详细。提供充分解释、必要背景、例子和关键细节。"}[style];const v=Number(strength.value);const level=v<25?0:v<50?1:v<75?2:3;const strategy=enabled.checked?thinkStrategies[level]:"关闭额外推理，直接理解问题并清晰作答。";
 try{
-console.log("AURORA诊断",messages.map(m=>({role:m.role,length:typeof m.content==="string"?m.content.length:-1})));const result=await engine.chat.completions.create({messages,extra_body:{enable_thinking:false}});
+const testMessages=[messages[0],{role:"user",content:message}];const result=await engine.chat.completions.create({messages:testMessages,extra_body:{enable_thinking:false}});
 const reply=typeof result.choices?.[0]?.message?.content==="string"?result.choices[0].message.content.trim():"";if(!reply)throw Error("模型返回了空回复，请重试");
 messages.push({role:"assistant",content:reply});
 const m=reply.match(/<think>([\s\S]*?)<\/think>/i);if(m){const d=document.createElement("details");d.className="think-box";d.open=localStorage.getItem("aurora-think-display")==="expanded";const t=document.createElement("summary");t.textContent="✧ 思考过程";const c=document.createElement("div");c.className="think-content";c.textContent=m[1].trim();d.append(t,c);pending.replaceWith(d);const a=reply.replace(/<think>[\s\S]*?<\/think>/i,"").trim();if(a)addBubble(a,"assistant");else addBubble("本轮只有思考过程，没有生成最终答案，请重试。","error")}else pending.textContent=reply;
